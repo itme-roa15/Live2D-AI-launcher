@@ -1,0 +1,76 @@
+.audio-debugger-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-start; /* Slide in from left */
+  animation: debugger-overlay-fade 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes debugger-overlay-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.audio-debugger-modal {
+  width: 400px;
+  height: 100%;
+  background: var(--surface-overlay);
+  border-right: 1px solid var(--border-glass);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  overflow-y: auto;
+  color: var(--text-primary);
+  box-sizing: border-box;
+  animation: debugger-modal-slide-left 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes debugger-modal-slide-left {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.audio-debugger-modal h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.debugger-section {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.debugger-section label {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+
+.debugger-meter-container {
+  width: 100%;
+  height: 16px;
+  background-color: var(--surface-input);
+  margin-top: 8px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+}
+
+.debugger-meter-fill {
+  height: 100%;
+  background-color: var(--success);
+  width: 0%;
+  transition: width 0.05s linear;
+}
